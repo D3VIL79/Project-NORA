@@ -1,0 +1,38 @@
+# Core Speech & Audio
+speechrecognition==3.10.0
+pyttsx3==2.90
+pyautogui==0.9.54
+pyperclip==1.8.2
+pynput==1.7.6
+
+# GUI & Web Integration
+PyQt5==5.15.9
+PyQtWebEngine==5.15.9
+
+# Face Recognition & Computer Vision
+opencv-python==4.9.0.80
+mediapipe==0.10.9
+face-recognition==1.3.0
+dlib==19.24.2
+numpy==1.24.4
+
+# Audio Processing
+pyaudio==0.2.11
+pycaw==20230407
+comtypes==1.2.0
+
+# Screen & System Control
+screen-brightness-control==0.16.0
+
+# Web Utilities & API
+requests==2.31.0
+pywhatkit==5.4.3
+
+# Assistant Intelligence / LLM Interface
+google-genai==0.3.0
+python-dotenv==1.0.1
+autocorrect==2.6.1
+
+# Note: The following are built-in Python modules (no installation needed):
+# - sys, os, time, threading, json, subprocess, tempfile, tkinter, webbrowser
+# - ctypes (for volume control)

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORA AI Assistant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .title-bar {
+      background-color: #111;
+      padding: 8px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+    }
+
+    .chat-container {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin: 10px 0;
+      max-width: 80%;
+    }
+
+    .bot {
+      text-align: left;
+      color: #0ff;
+    }
+
+    .user {
+      text-align: right;
+      color: #fff;
+    }
+
+    .footer {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .thinking {
+      animation: pulse 1s infinite;
+      margin-top: 10px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.1); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .glow-ball {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0ff 0%, #00f 60%, #000 100%);
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="title-bar">
+    <div>NORA AI Assistant</div>
+    <div><a href="static/index.html" style="color: #0ff; text-decoration: none;" target="_blank">[ Main Page ]</a>  <a href="static/landing.html" style="color: #0ff; text-decoration: none;" target="_blank">[ Landing ]</a></div>
+  </div>
+
+  <div class="chat-container" id="chat">
+    <div class="message bot">NORA : Welcome to the NORA AI Assistant!</div>
+    <div class="message bot">NORA : This is the main interface. You can navigate to:</div>
+    <div class="message bot">NORA : • Main Page - Interactive AI interface with animations</div>
+    <div class="message bot">NORA : • Landing Page - Full-featured NORA dashboard</div>
+    <div class="message bot">NORA : Use the navigation links above to explore different interfaces.</div>
+  </div>
+
+  <div class="footer">
+    <div class="glow-ball thinking"></div>
+    <div>Thinking...</div>
+  </div>
+</body>
+</html>

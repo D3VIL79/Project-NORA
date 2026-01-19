@@ -1,0 +1,92 @@
+{
+    "personal_details": {
+        "name": "John Doe",
+        "age": "28",
+        "birthdate": "1995-06-15",
+        "gender": "Male",
+        "address": {
+            "street": "123 Main Street",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "zip_code": "10001"
+        },
+        "contact": {
+            "phone": "+1-555-123-4567",
+            "email": "john.doe@email.com"
+        },
+        "occupation": "Software Engineer",
+        "education": "Bachelor's in Computer Science",
+        "emergency_contact": {
+            "name": "",
+            "phone": "",
+            "relationship": ""
+        }
+    },
+    "preferences": {
+        "voice_settings": {
+            "preferred_voice": "female",
+            "speech_rate": "normal",
+            "volume": "medium"
+        },
+        "ui_preferences": {
+            "theme": "dark",
+            "language": "english",
+            "notifications": true
+        },
+        "interests": [
+            "Artificial Intelligence",
+            "Machine Learning",
+            "Web Development"
+        ],
+        "hobbies": [
+            "Photography",
+            "Hiking",
+            "Cooking"
+        ],
+        "favorite_topics": [
+            "Technology",
+            "Science"
+        ],
+        "communication_style": "professional",
+        "timezone": "America/New_York",
+        "working_hours": {
+            "start": "09:00",
+            "end": "17:00"
+        }
+    },
+    "conversation_history": [
+        {
+            "role": "user",
+            "content": "Hello NORA, my name is John",
+            "timestamp": "2025-10-08T10:44:25.796230"
+        },
+        {
+            "role": "assistant",
+            "content": "Hello John! Nice to meet you. How can I help you today?",
+            "timestamp": "2025-10-08T10:44:25.796230"
+        },
+        {
+            "role": "user",
+            "content": "I'm interested in learning about AI",
+            "timestamp": "2025-10-08T10:44:25.796230"
+        },
+        {
+            "role": "assistant",
+            "content": "That's great! AI is a fascinating field. What specific aspect interests you most?",
+            "timestamp": "2025-10-08T10:44:25.796230"
+        }
+    ],
+    "learned_facts": {
+        "food_preferences": [
+            "Prefers vegetarian meals",
+            "Allergic to nuts"
+        ],
+        "work_style": [
+            "Prefers morning meetings",
+            "Works best in quiet environments"
+        ]
+    },
+    "last_updated": "2025-10-08T10:44:25.796230",
+    "user_preferences": {}
+}

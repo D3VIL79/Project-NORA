@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NORA Voice UI</title><style>@import url(https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap);
+  *{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Open Sans,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 800px at 80% 10%,rgba(104,64,255,.12),transparent),radial-gradient(1000px 700px at 0% 100%,rgba(255,92,48,.12),transparent),#090614;color:#e9e7ff;}
+  .container{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:680px;background:rgba(18,14,33,.6);border:1px solid rgba(107,99,170,.25);border-radius:24px;backdrop-filter:blur(10px);box-shadow:0 20px 60px rgba(0,0,0,.35);padding:28px}
+  .header{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+  .logo{height:56px;width:56px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff784e,#f34b8b);color:#120e21;font-weight:700}
+  .title{font-size:22px;font-weight:700;letter-spacing:.4px;color:#fff}
+  .status{margin:6px 0 18px 0;text-align:center;color:#bdb7ff;font-size:14px}
+  .stage{display:grid;grid-template-columns:1fr;gap:18px}
+  .panel{border-radius:16px;background:#141129;border:1px solid rgba(107,99,170,.2);padding:18px}
+  .panel-title{font-size:13px;color:#a39de0;margin-bottom:10px;letter-spacing:.3px}
+  /* Equalizer bars shared */
+  .eq{height:120px;display:flex;align-items:flex-end;justify-content:center;gap:8px}
+  .bar{width:10px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#ff8a5b,#f34b8b);opacity:.85;transform:translateZ(0)}
+  /* Listening animation: subtle breathe and ripple */
+  [data-state="listening"] .bar{animation:listenPulse 1400ms ease-in-out infinite;}
+  @keyframes listenPulse{0%{height:22%}40%{height:36%}60%{height:32%}100%{height:22%}}
+  [data-state="listening"] .bar:nth-child(3n+1){animation-delay:0ms}
+  [data-state="listening"] .bar:nth-child(3n+2){animation-delay:180ms}
+  [data-state="listening"] .bar:nth-child(3n){animation-delay:360ms}
+  /* Speaking animation: energetic multi-frequency motion */
+  [data-state="speaking"] .bar{animation:speakWave 900ms cubic-bezier(.37,.01,.31,1) infinite}
+  @keyframes speakWave{0%{height:18%}25%{height:72%}50%{height:38%}75%{height:88%}100%{height:18%}}
+  [data-state="speaking"] .bar:nth-child(odd){animation-duration:780ms}
+  [data-state="speaking"] .bar:nth-child(3n){animation-duration:1020ms}
+  /* Idle: nearly still */
+  [data-state="idle"] .bar{height:14%}
+  /* Wave baseline shimmer */
+  .baseline{position:relative;height:2px;background:linear-gradient(90deg,transparent,#6a5acd,transparent);opacity:.35;margin-top:10px}
+  .baseline::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ff8a5b 35%,#f34b8b 65%,transparent);filter:blur(2px);opacity:.15}
+  .row{display:flex;gap:18px;flex-wrap:wrap}
+  .col{flex:1 1 260px}
+  .foot{margin-top:10px;text-align:center;color:#7b75b8;font-size:12px}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(107,99,170,.16);color:#cfcaff;border:1px solid rgba(107,99,170,.28);font-size:12px}
+  .hint{margin-top:6px;color:#958fe0;font-size:12px}
+  </style></head><body>
+<div class="container"><div class="card" id="voiceCard" data-state="idle">
+  <div class="header"><div class="logo">N</div><div class="title">NORA Voice</div></div>
+  <div class="status" id="statusText">Idle — waiting</div>
+  <div class="stage">
+    <div class="row">
+      <div class="panel col">
+        <div class="panel-title">Listening</div>
+        <div class="eq" aria-hidden="true">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="baseline"></div>
+        <div class="hint">Animated gently while waiting for speech.</div>
+      </div>
+      <div class="panel col">
+        <div class="panel-title">Speaking</div>
+        <div class="eq" aria-hidden="true">
+          <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+        <div class="baseline"></div>
+        <div class="hint">Energetic wave while responding.</div>
+      </div>
+    </div>
+    <div class="foot"><span class="badge" id="stateBadge">State: idle</span></div>
+  </div>
+</div></div>
+<script>document.addEventListener('DOMContentLoaded',function(){const card=document.getElementById('voiceCard');const statusText=document.getElementById('statusText');const badge=document.getElementById('stateBadge');function setState(s){if(!card)return;card.setAttribute('data-state',s);badge.textContent='State: '+s;switch(s){case 'listening':statusText.textContent='Listening — speak now';break;case 'speaking':statusText.textContent='Speaking — responding';break;default:statusText.textContent='Idle — waiting';}}
+window.noraSetState=function(s){if(['idle','listening','speaking'].includes(s))setState(s)};window.noraSpeaking=function(on){setState(on?'speaking':'idle')};setState('idle');});</script>
+</body></html>
+
